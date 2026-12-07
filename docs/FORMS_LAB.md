@@ -112,7 +112,18 @@ approximation below a denominator bound from `bestappr`.
 For `√d` itself the period is `[a₁, …, a_{L−1}, 2a₀]` and the head `[a₁, …, a_{L−1}]` is
 palindromic; the report carries a flag for that classical structure and marks it
 "not applicable" for any other surd. The convergent at the end of the period solves
-Pell's equation, which is why `bestappr(sqrt(13), 1000)` returns `649/180`.
+Pell's equation, which is why `bestappr(sqrt(13), 200)` returns `649/180`.
+
+The "best approximation" row is whatever `bestappr` returns, and that depends on the PARI
+version once the bound passes the next semiconvergent. "Best" has two textbook meanings:
+the second kind minimises `|q·x − p|` and is always a convergent, and the first kind
+minimises `|x − p/q|` and can be a semiconvergent `(pₙ₋₁ + t·pₙ)/(qₙ₋₁ + t·qₙ)`. PARI's
+manual defines the second kind but then describes a first-kind result. For `√13` with
+bound 1000, PARI 2.15 returns the convergent `649/180`, and PARI 2.19 returns the
+semiconvergent `2989/829`, which is closer to `√13` (error about 2.4·10⁻⁶ against
+4.3·10⁻⁶). Both are correct under their own definition. The Pell cross-check is
+unaffected, because it calls `bestappr` with the solution's own denominator as the bound,
+and there the two meanings agree.
 
 Pell's equation `x² − dy² = 1` is solved from the fundamental unit, not by search.
 `quadunit(4d)` is the fundamental unit `x + y√d` of the order ℤ[√d] of discriminant

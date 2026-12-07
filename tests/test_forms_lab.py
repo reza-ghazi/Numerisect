@@ -276,7 +276,21 @@ def test_continued_fraction_of_a_rational():
 def test_continued_fraction_of_sqrt_13_has_the_expected_period():
     # sqrt(13) = [3; 1, 1, 1, 1, 6] repeating: preperiod 1, period 5, and the head
     # [1, 1, 1, 1] of the period is palindromic with last term 2*a0 = 6.
-    result = continued_fraction("quadratic", "0", "1", "13", quotient_limit=12, convergent_limit=12)
+    # The bound is 200, not the default 1000. Below 1000 the two textbook meanings of "best
+    # approximation" disagree: 649/180 minimises |q*x - p| (second kind) while the
+    # semiconvergent 2989/829 minimises |x - p/q| (first kind). PARI's bestappr returns the
+    # former in 2.15 (Ubuntu CI) and the latter in 2.19, so the old assertion was a PARI
+    # version test. The next semiconvergent after 649/180 is 1042/289, so with q <= 200
+    # both meanings, and every PARI version, give 649/180.
+    result = continued_fraction(
+        "quadratic",
+        "0",
+        "1",
+        "13",
+        quotient_limit=12,
+        convergent_limit=12,
+        approximation_bound="200",
+    )
     assert result["complete"] is True
     assert result["metrics"]["Preperiod length"] == "1"
     assert result["metrics"]["Period length"] == "5"
@@ -285,7 +299,7 @@ def test_continued_fraction_of_sqrt_13_has_the_expected_period():
     assert result["metrics"]["Cross-checked against contfrac"] == "yes"
     # The convergent at the end of the second period is the Pell solution 649/180.
     assert (result["rows"][9][1], result["rows"][9][2]) == ("649", "180")
-    assert result["metrics"]["Best approximation with denominator ≤ 1000"] == "649/180"
+    assert result["metrics"]["Best approximation with denominator ≤ 200"] == "649/180"
 
 
 def test_continued_fraction_of_the_golden_ratio():

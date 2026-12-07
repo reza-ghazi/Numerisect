@@ -5,6 +5,15 @@ binary packages are published.
 
 ## Unreleased
 
+- Fixed `test_continued_fraction_of_sqrt_13_has_the_expected_period`, which was really
+  testing the PARI version. It expected `bestappr(sqrt(13), 1000)` to be `649/180`. That is
+  what PARI 2.15.4 (Ubuntu CI) returns, the convergent that minimises `|q·x − p|`. PARI
+  2.19 returns the semiconvergent `2989/829` instead, which is closer to `√13` itself. So
+  the test failed on macOS ARM64 in CI (PR #31) and on 2.19 locally. The test now uses
+  bound 200, where both meanings of "best" agree, and `docs/FORMS_LAB.md` explains the
+  difference. The application's output is unchanged: it still reports whatever `bestappr`
+  returns.
+
 - Widened the `fastapi` bound to `<1`, by the author's decision on 2026-10-27, replacing
   a ceiling that moved every week. FastAPI is pre-1.0 and releases a minor roughly
   weekly; this application imports four names from its stable core, and the suite drives
