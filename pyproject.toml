@@ -34,7 +34,7 @@ dependencies = [
   # build, so an incompatible release shows up as a red run rather than a silent install.
   "fastapi>=0.110,<1",
   "starlette>=0.40,<2",
-  "uvicorn>=0.29,<0.55",
+  "uvicorn>=0.29,<0.56",
 ]
 
 [project.urls]
